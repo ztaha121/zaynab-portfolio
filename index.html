@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zaynab Taha — AI Developer & Data Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;color:#1a1a1a;background:#fafaf8;line-height:1.6;font-size:16px}
+
+    nav{position:sticky;top:0;z-index:100;background:rgba(250,250,248,0.92);backdrop-filter:blur(8px);border-bottom:0.5px solid rgba(0,0,0,0.08);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:56px}
+    .nav-name{font-size:15px;font-weight:500;letter-spacing:-0.01em}
+    .nav-links{display:flex;gap:24px;list-style:none}
+    .nav-links a{font-size:13px;color:#666;text-decoration:none;transition:color 0.2s}
+    .nav-links a:hover{color:#1a1a1a}
+    .nav-cta{font-size:13px;font-weight:500;color:#1a1a1a;text-decoration:none;border:0.5px solid rgba(0,0,0,0.25);padding:7px 16px;border-radius:100px;transition:background 0.2s}
+    .nav-cta:hover{background:rgba(0,0,0,0.05)}
+
+    section{padding:80px 24px;max-width:680px;margin:0 auto}
+    .hero{padding-top:96px;padding-bottom:80px}
+    .hero-eyebrow{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#888;margin-bottom:24px}
+    .hero-name{font-family:'DM Serif Display',serif;font-size:clamp(42px,8vw,72px);line-height:1.05;letter-spacing:-0.02em;margin-bottom:24px}
+    .hero-name em{font-style:italic;color:#888}
+    .hero-bio{font-size:17px;color:#444;line-height:1.7;max-width:520px;margin-bottom:40px}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+    .tag{font-size:12px;padding:5px 12px;border:0.5px solid rgba(0,0,0,0.18);border-radius:100px;color:#555;background:transparent}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-primary{font-size:14px;font-weight:500;background:#1a1a1a;color:#fafaf8;padding:11px 24px;border-radius:100px;text-decoration:none;transition:opacity 0.2s}
+    .btn-primary:hover{opacity:0.85}
+    .btn-ghost{font-size:14px;font-weight:400;color:#1a1a1a;padding:11px 24px;border-radius:100px;text-decoration:none;border:0.5px solid rgba(0,0,0,0.25);transition:background 0.2s}
+    .btn-ghost:hover{background:rgba(0,0,0,0.04)}
+
+    .section-label{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#aaa;margin-bottom:40px;display:flex;align-items:center;gap:12px}
+    .section-label::after{content:'';flex:1;height:0.5px;background:rgba(0,0,0,0.1)}
+
+    /* Featured Mizan card */
+    .mizan-card{background:#0e0e0f;border-radius:20px;padding:32px;margin-bottom:16px;color:#f0f0f0;position:relative;overflow:hidden}
+    .mizan-card::before{content:'';position:absolute;top:0;right:0;width:200px;height:200px;background:radial-gradient(circle,rgba(168,224,99,0.15) 0%,transparent 70%)}
+    .mizan-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(168,224,99,0.15);border:0.5px solid rgba(168,224,99,0.3);color:#a8e063;font-size:11px;padding:4px 12px;border-radius:100px;margin-bottom:20px}
+    .mizan-header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+    .mizan-icon{width:48px;height:48px;border-radius:12px;background:white;display:flex;align-items:center;justify-content:center;font-size:28px}
+    .mizan-title{font-size:24px;font-weight:500;letter-spacing:-0.02em}
+    .mizan-sub{font-size:14px;color:#888;margin-top:2px}
+    .mizan-desc{font-size:15px;color:#999;line-height:1.7;margin-bottom:20px}
+    .mizan-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+    .mizan-stat{background:rgba(255,255,255,0.05);border-radius:12px;padding:14px}
+    .mizan-stat-num{font-size:22px;font-weight:300;color:#f0f0f0;letter-spacing:-0.02em}
+    .mizan-stat-label{font-size:11px;color:#666;margin-top:2px}
+    .mizan-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+    .mizan-pill{font-size:11px;color:#666;border:0.5px solid rgba(255,255,255,0.1);padding:3px 10px;border-radius:4px}
+    .mizan-actions{display:flex;gap:10px}
+    .mizan-btn-primary{font-size:13px;font-weight:500;background:#a8e063;color:#0e0e0f;padding:10px 20px;border-radius:100px;text-decoration:none}
+    .mizan-btn-ghost{font-size:13px;color:#888;padding:10px 20px;border-radius:100px;text-decoration:none;border:0.5px solid rgba(255,255,255,0.15)}
+
+    .projects-grid{display:grid;gap:1px;background:rgba(0,0,0,0.08);border:0.5px solid rgba(0,0,0,0.08);border-radius:16px;overflow:hidden}
+    .project-card{background:#fafaf8;padding:28px;cursor:pointer;transition:background 0.15s;display:flex;flex-direction:column;gap:12px}
+    .project-card:hover{background:#f3f3ef}
+    .project-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .project-title{font-size:16px;font-weight:500;letter-spacing:-0.01em}
+    .project-badge{font-size:11px;padding:3px 10px;border-radius:100px;white-space:nowrap;flex-shrink:0}
+    .badge-patent{background:#e8f0fb;color:#1a4fa0}
+    .badge-live{background:#e6f5ec;color:#1a6e3a}
+    .badge-research{background:#fef3e2;color:#8a5000}
+    .badge-business{background:#f5e8fb;color:#5e1a8a}
+    .project-desc{font-size:14px;color:#555;line-height:1.6}
+    .project-stack{display:flex;flex-wrap:wrap;gap:6px}
+    .stack-pill{font-size:11px;color:#888;border:0.5px solid rgba(0,0,0,0.12);padding:3px 8px;border-radius:4px}
+
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:40px}
+    .stat-card{background:#fff;border:0.5px solid rgba(0,0,0,0.08);border-radius:12px;padding:20px 16px}
+    .stat-number{font-size:28px;font-weight:300;letter-spacing:-0.03em;margin-bottom:4px}
+    .stat-label{font-size:12px;color:#888}
+
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+    .skill-group{padding:20px;background:#fff;border:0.5px solid rgba(0,0,0,0.08);border-radius:12px}
+    .skill-group-title{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;color:#aaa;margin-bottom:12px}
+    .skill-list{display:flex;flex-direction:column;gap:6px}
+    .skill-item{font-size:14px;color:#333}
+
+    .zayt-card{background:#fff;border:0.5px solid rgba(0,0,0,0.08);border-radius:16px;padding:32px;margin-bottom:24px}
+    .zayt-header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+    .zayt-logo{width:44px;height:44px;background:#1a1a1a;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fafaf8;font-size:15px;font-weight:500;letter-spacing:-0.02em}
+    .zayt-title{font-size:18px;font-weight:500}
+    .zayt-sub{font-size:13px;color:#888}
+    .zayt-desc{font-size:15px;color:#444;line-height:1.7;margin-bottom:20px}
+    .zayt-services{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .service-item{font-size:13px;color:#555;padding:10px 12px;background:#f5f5f2;border-radius:8px;display:flex;align-items:center;gap:8px}
+    .service-dot{width:5px;height:5px;border-radius:50%;background:#1a1a1a;flex-shrink:0}
+
+    .timeline{display:flex;flex-direction:column;gap:0}
+    .timeline-item{display:grid;grid-template-columns:100px 1fr;gap:24px;padding:24px 0;border-bottom:0.5px solid rgba(0,0,0,0.06)}
+    .timeline-item:last-child{border-bottom:none}
+    .timeline-year{font-size:13px;color:#aaa;padding-top:2px}
+    .timeline-content h3{font-size:15px;font-weight:500;margin-bottom:4px}
+    .timeline-content p{font-size:14px;color:#666;line-height:1.5}
+
+    .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    .contact-card{padding:20px;background:#fff;border:0.5px solid rgba(0,0,0,0.08);border-radius:12px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:background 0.15s}
+    .contact-card:hover{background:#f5f5f2}
+    .contact-type{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:#aaa}
+    .contact-value{font-size:14px;font-weight:500;color:#1a1a1a}
+
+    footer{border-top:0.5px solid rgba(0,0,0,0.08);padding:32px 24px;max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+    .footer-note{font-size:13px;color:#aaa}
+    .footer-links{display:flex;gap:16px}
+    .footer-links a{font-size:13px;color:#aaa;text-decoration:none;transition:color 0.2s}
+    .footer-links a:hover{color:#1a1a1a}
+
+    @media(max-width:500px){
+      nav{padding:0 16px}
+      .nav-links{display:none}
+      section{padding:60px 16px}
+      .hero{padding-top:64px}
+      .timeline-item{grid-template-columns:70px 1fr;gap:12px}
+      .zayt-services{grid-template-columns:1fr}
+      .mizan-stats{grid-template-columns:1fr 1fr}
+      footer{flex-direction:column;gap:12px;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Zaynab Taha</span>
+  <ul class="nav-links">
+    <li><a href="#mizan">Mizan</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:zay.taha@gmail.com" class="nav-cta">Get in touch</a>
+</nav>
+
+<section class="hero">
+  <p class="hero-eyebrow">AI Developer · Data Analyst · Founder</p>
+  <h1 class="hero-name">Building AI that<br><em>actually ships.</em></h1>
+  <p class="hero-bio">I co-invent patented AI systems, build data pipelines, and ship real products — from a calorie tracking app with live payments to smart farm platforms. Based in Dhahran, Saudi Arabia.</p>
+  <div class="hero-tags">
+    <span class="tag">10 USPTO Provisional Patents</span>
+    <span class="tag">MSc Interdisciplinary AI</span>
+    <span class="tag">ADIPEC 2026 Presenter</span>
+    <span class="tag">Canadian Citizen</span>
+  </div>
+  <div class="hero-actions">
+    <a href="#mizan" class="btn-primary">See Mizan →</a>
+    <a href="#services" class="btn-ghost">Hire me for your CV</a>
+  </div>
+</section>
+
+<!-- MIZAN FEATURED -->
+<section id="mizan" style="padding-top:0">
+  <p class="section-label">Featured project</p>
+
+  <div class="mizan-card">
+    <div class="mizan-badge">🏛️ USPTO Patent Pending &nbsp;·&nbsp; Live Product</div>
+    <div class="mizan-header">
+      <div class="mizan-icon">🍎</div>
+      <div>
+        <div class="mizan-title">Mizan</div>
+        <div class="mizan-sub">AI-powered calorie tracker · Built & shipped solo</div>
+      </div>
+    </div>
+    <p class="mizan-desc">Mizan uses Claude AI to identify any meal from a photo, supports 140+ Arabic and Gulf foods natively, syncs across devices, and has real subscription payments. Built from zero to live product in one session.</p>
+    <div class="mizan-stats">
+      <div class="mizan-stat">
+        <div class="mizan-stat-num">140+</div>
+        <div class="mizan-stat-label">Foods database</div>
+      </div>
+      <div class="mizan-stat">
+        <div class="mizan-stat-num">$2.99</div>
+        <div class="mizan-stat-label">Live subscription</div>
+      </div>
+      <div class="mizan-stat">
+        <div class="mizan-stat-num">PWA</div>
+        <div class="mizan-stat-label">Installable on phone</div>
+      </div>
+    </div>
+    <div class="mizan-stack">
+      <span class="mizan-pill">React</span>
+      <span class="mizan-pill">Supabase</span>
+      <span class="mizan-pill">Claude AI</span>
+      <span class="mizan-pill">Lemon Squeezy</span>
+      <span class="mizan-pill">USDA API</span>
+      <span class="mizan-pill">Vercel</span>
+      <span class="mizan-pill">Edge Functions</span>
+      <span class="mizan-pill">WebAuthn</span>
+    </div>
+    <div class="mizan-actions">
+      <a href="https://calorie-tracker-fawn-sigma.vercel.app" target="_blank" class="mizan-btn-primary">Live demo →</a>
+      <a href="https://calorie-tracker-fawn-sigma.vercel.app/about.html" target="_blank" class="mizan-btn-ghost">About the patent</a>
+      <a href="https://github.com/ztaha121/calorie-tracker" target="_blank" class="mizan-btn-ghost">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="about">
+  <p class="section-label">By the numbers</p>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number">10</div>
+      <div class="stat-label">USPTO provisional patents co-invented</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">3</div>
+      <div class="stat-label">ADIPEC 2026 abstracts accepted</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">5+</div>
+      <div class="stat-label">AI platforms built & deployed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">6K+</div>
+      <div class="stat-label">Social media views in first week</div>
+    </div>
+  </div>
+
+  <p class="section-label">Skills</p>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">AI & Data</div>
+      <div class="skill-list">
+        <span class="skill-item">Python · scikit-learn · TensorFlow</span>
+        <span class="skill-item">SQL · PostgreSQL · Snowflake</span>
+        <span class="skill-item">Kafka · Airflow · AWS</span>
+        <span class="skill-item">Data pipelines · Feature engineering</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Development</div>
+      <div class="skill-list">
+        <span class="skill-item">React · FastAPI · Flask</span>
+        <span class="skill-item">React Native · Node.js</span>
+        <span class="skill-item">Supabase · Edge Functions</span>
+        <span class="skill-item">REST APIs · WhatsApp bots</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Domain</div>
+      <div class="skill-list">
+        <span class="skill-item">Patent drafting & filing</span>
+        <span class="skill-item">AgriTech · Water systems</span>
+        <span class="skill-item">Oil & gas (ADIPEC)</span>
+        <span class="skill-item">CV strategy & LinkedIn</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-list">
+        <span class="skill-item">English (fluent)</span>
+        <span class="skill-item">Arabic — Gulf dialect</span>
+        <span class="skill-item">Moroccan Darija</span>
+        <span class="skill-item">French (basic)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OTHER PROJECTS -->
+<section id="projects">
+  <p class="section-label">Other projects & patents</p>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-title">AgriShield AI</span>
+        <span class="project-badge badge-patent">Patent Filed</span>
+      </div>
+      <p class="project-desc">AI-powered farm operations platform with real-time sensor monitoring, WhatsApp bridge, voice transcription, and React Native mobile app. PostgreSQL + FastAPI backend.</p>
+      <div class="project-stack">
+        <span class="stack-pill">FastAPI</span><span class="stack-pill">React Native</span><span class="stack-pill">PostgreSQL</span><span class="stack-pill">Kafka</span><span class="stack-pill">Airflow</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-title">WaterSentinel</span>
+        <span class="project-badge badge-patent">2 Patents · ADIPEC 2026</span>
+      </div>
+      <p class="project-desc">Hybrid digital twin for water treatment & desalination. Presented at ADIPEC 2026. Covers IWPP optimization and DTS-NODEx anomaly detection.</p>
+      <div class="project-stack">
+        <span class="stack-pill">Digital Twin</span><span class="stack-pill">IoT</span><span class="stack-pill">Anomaly Detection</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-title">JobAgent AI</span>
+        <span class="project-badge badge-live">Live on GitHub</span>
+      </div>
+      <p class="project-desc">Automated job application agent. Flask backend, Gmail OAuth, Playwright scraper, Groq AI cover letter generation, Adzuna + The Muse API integration.</p>
+      <div class="project-stack">
+        <span class="stack-pill">Flask</span><span class="stack-pill">Playwright</span><span class="stack-pill">Groq AI</span><span class="stack-pill">Gmail OAuth</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-title">Wildfire Risk Prediction</span>
+        <span class="project-badge badge-research">MSc Research</span>
+      </div>
+      <p class="project-desc">ML pipeline for Canadian wildfire prediction. 5.84M row dataset from FIRMS + ERA5. Feature engineering across NDVI, weather, and fire records.</p>
+      <div class="project-stack">
+        <span class="stack-pill">Python</span><span class="stack-pill">scikit-learn</span><span class="stack-pill">ERA5</span><span class="stack-pill">Parquet</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-title">Optvance AI Data Center</span>
+        <span class="project-badge badge-patent">6 Patents Filed</span>
+      </div>
+      <p class="project-desc">Series of 6 provisional patents covering AI-driven data center optimization. Filed June 2026 under OptvanceAI Arabia LTD as Micro Entity at the USPTO.</p>
+      <div class="project-stack">
+        <span class="stack-pill">USPTO</span><span class="stack-pill">AI Optimization</span><span class="stack-pill">Data Center</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZAYT SERVICES -->
+<section id="services">
+  <p class="section-label">ZAYT — Services</p>
+  <div class="zayt-card">
+    <div class="zayt-header">
+      <div class="zayt-logo">Z</div>
+      <div>
+        <div class="zayt-title">ZAYT · CV Optimization & Web Design</div>
+        <div class="zayt-sub">6K+ social media views in first week</div>
+      </div>
+    </div>
+    <p class="zayt-desc">I run ZAYT, a boutique service that rewrites CVs to pass ATS filters and catch what AI-generated CVs miss — IQAMA mismatches, weak metrics, and vague career narratives. I work in both Arabic and English, and understand the GCC job market from the inside.</p>
+    <div class="zayt-services">
+      <div class="service-item"><span class="service-dot"></span>Professional CV rewrite (ATS-optimized)</div>
+      <div class="service-item"><span class="service-dot"></span>LinkedIn profile optimization</div>
+      <div class="service-item"><span class="service-dot"></span>Arabic & English CVs</div>
+      <div class="service-item"><span class="service-dot"></span>GCC / IQAMA compliance check</div>
+      <div class="service-item"><span class="service-dot"></span>Web design for businesses</div>
+      <div class="service-item"><span class="service-dot"></span>Landing pages & portfolios</div>
+    </div>
+  </div>
+  <a href="https://www.fiverr.com/s/99VGR30" class="btn-primary" style="display:inline-block">Book on Fiverr →</a>
+</section>
+
+<!-- TIMELINE -->
+<section>
+  <p class="section-label">Education & experience</p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="timeline-year">2026–now</span>
+      <div class="timeline-content">
+        <h3>MSc Interdisciplinary AI — University of Ottawa</h3>
+        <p>MIA 5100 (ML Foundations), MIA 5126 (Data Engineering). Research: wildfire prediction, recommendation systems, data pipelines.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-year">2026</span>
+      <div class="timeline-content">
+        <h3>AI Developer & Co-Inventor — DTH Technology SARL / Optvance.ai</h3>
+        <p>10 USPTO provisional patents. 3 ADIPEC 2026 abstracts. Platforms: AgriShield, WaterSentinel, HabiShield, Mizan, and 6 Optvance data center patents.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-year">2026</span>
+      <div class="timeline-content">
+        <h3>Data Analyst — Optvance.ai, Dhahran KSA</h3>
+        <p>Analytics, reporting, and AI-integrated dashboards for enterprise clients in the Eastern Province.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-year">2025</span>
+      <div class="timeline-content">
+        <h3>BSc Information Technology — Prince Mohammed Bin Fahd University</h3>
+        <p>Graduated from PMU. IT Support Co-op at Honeywell.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <div class="contact-grid">
+    <a href="mailto:zay.taha@gmail.com" class="contact-card">
+      <span class="contact-type">Email</span>
+      <span class="contact-value">zay.taha@gmail.com</span>
+    </a>
+    <a href="https://github.com/ztaha121" class="contact-card">
+      <span class="contact-type">GitHub</span>
+      <span class="contact-value">github.com/ztaha121</span>
+    </a>
+    <a href="https://www.fiverr.com/s/99VGR30" class="contact-card">
+      <span class="contact-type">Fiverr — ZAYT</span>
+      <span class="contact-value">Book a CV rewrite</span>
+    </a>
+    <a href="https://calorie-tracker-fawn-sigma.vercel.app" class="contact-card">
+      <span class="contact-type">Live app</span>
+      <span class="contact-value">Mizan — try it free</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-note">© 2026 Zaynab Taha</span>
+  <div class="footer-links">
+    <a href="#mizan">Mizan</a>
+    <a href="#projects">Projects</a>
+    <a href="#services">ZAYT</a>
+    <a href="mailto:zay.taha@gmail.com">Email</a>
+  </div>
+</footer>
+
+</body>
+</html>
